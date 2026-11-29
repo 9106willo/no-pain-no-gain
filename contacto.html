@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - NO PAIN NO GAIN</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>NPNG <span>NO PAIN NO GAIN</span></h1>
+        <nav><a href="index.html">Inicio</a><a href="nosotros.html">Nosotros</a><a
+                href="entrenamiento.html">Entrenamiento</a><a href="catalogo.html">Catálogo</a><a
+                href="contacto.html">Contacto</a><a href="catalogo.html">Carrito (<span
+                    id="contadorCarrito">0</span>)</a></nav>
+    </header>
+    <section class="section">
+        <h3>Contacto</h3>
+        <p class="sub">Cuéntanos tu meta y te armamos tu plan personalizado</p>
+        <form onsubmit="enviarFormulario(event)">
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+            <select id="interes">
+                <option>Quiero entrenamiento personalizado</option>
+                <option>Quiero comprar ropa deportiva</option>
+                <option>Quiero plan + ropa</option>
+            </select>
+            <textarea id="mensaje"
+                placeholder="¿Cuál es tu meta? Ej: Quiero bajar de peso y comprar una sudadera talla M"
+                required></textarea>
+            <button class="btn" style="width:100%" type="submit">Enviar por WhatsApp</button>
+        </form>
+        <p style="text-align:center;margin-top:12px;color:#666">WhatsApp: 321 340 9080</p>
+    </section>
+    <footer>
+        <p>NO PAIN NO GAIN © 2026 - Entrenamiento Personalizado</p>
+        <p>WhatsApp: 321 340 9080 | Instagram: @nopainnogain</p>
+    </footer>
+    <a class="whatsapp" href="https://wa.me/573213409080">💬</a>
+    <script src="script.js"></script>
+</body>
+
+</html>
