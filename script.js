@@ -20,7 +20,7 @@ const productos = [
     // LEGGINGS
     { id: 10, nombre: "Leggings Under Armour gris", marca: "Under Armour", precio: 55000, categoria: "Leggings", img: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600", tallas: "XS - L" },
     { id: 11, nombre: "Leggings Nike Pro Negros", marca: "Nike", precio: 50000, categoria: "Leggings", img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=600", tallas: "XS - L" },
-    { id: 15, nombre: "esqueleto multicolores para mujer", marca: "Nike", precio: 50000, categoria: "esqueleto", img: "https://i.pinimg.com/736x/15/e3/70/15e37038a3d8e29a0d1902b2cb65a908.jpg", tallas: "XS - L" },
+{ id: 15, nombre: "esqueleto multicolores para mujer", marca: "Nike", precio: 50000, categoria: "Leggings", img: "https://i.pinimg.com/736x/15/e3/70/15e37038a3d8e29a0d1902b2cb65a908.jpg", tallas: "XS - L" },
 
     // GORRAS
     { id: 12, nombre: "Gorra Nike gris Deportiva", marca: "Nike", precio: 54000, categoria: "Gorras", img: "https://images.unsplash.com/photo-1521369909029-2afed882baee?w=600", tallas: "Talla Unica" },
