@@ -383,3 +383,26 @@ footer {
     color: #aaa;
     padding: 20px;
 }
+/* MEJORAS PROFE */
+body {
+  background: #f2f2f2;
+}
+
+h1 {
+  text-align: center;
+  color: #111;
+  font-size: 38px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+
+.producto, .card, .item {
+  transition: 0.3s;
+  border-radius: 12px;
+}
+
+.producto:hover, .card:hover, .item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
