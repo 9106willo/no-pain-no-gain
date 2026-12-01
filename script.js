@@ -64,14 +64,14 @@ function cargarProductos(filtro = "Todos") {
     });
 }
 
-}
+
 filtrados.forEach(p => {
     const d = document.createElement("div");
     d.className = "card";
     d.innerHTML = `<img src="${p.img}" alt="${p.nombre}"><h4>${p.nombre}</h4><p>${p.marca} | Tallas: ${p.tallas}</p><p>Categoria: ${p.categoria}</p><div class="price">${formatoPrecio(p.precio)}</div><button class="btn2" onclick="agregarCarrito(${p.id})">Agregar</button>`;
     c.appendChild(d);
 });
-}
+
 
 // MOSTRAR PLANES
 function cargarPlanes() {
