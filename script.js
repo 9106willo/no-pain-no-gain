@@ -48,16 +48,29 @@ function formatoPrecio(n) { return "$" + n.toLocaleString('es-CO'); }
 
 // MOSTRAR PRODUCTOS - SIRVE PARA INDEX Y CATALOGO
 function cargarProductos(filtro = "Todos") {
-    const c = document.getElementById("listaProductos");
-    if (!c) return;
-    c.innerHTML = "";
-    const f = filtro === "Todos" ? productos : productos.filter(p => p.categoria === filtro);
-    f.forEach(p => {
-        const d = document.createElement("div");
-        d.className = "card";
-        d.innerHTML = `<img src="${p.img}" alt="${p.nombre}"><h4>${p.nombre}</h4><p>${p.marca} | Tallas: ${p.tallas}</p><p>Categoria: ${p.categoria}</p><div class="price">${formatoPrecio(p.precio)}</div><button class="btn2" onclick="agregarCarrito(${p.id})">Agregar</button>`;
-        c.appendChild(d);
+    const contenedor = document.getElementById("listaProductos");
+    if (!contenedor) return;
+    contenedor.innerHTML = "";
+
+    let filtrados;
+    if (filtro === "Todos" || filtro === "General" || filtro === "Wilson") {
+        filtrados = filtro === "Todos" ? productos : productos.filter(p => p.categoria === filtro);
+    } else {
+        filtrados = productos.filter(p => p.nombre.toLowerCase().includes(filtro.toLowerCase().slice(0, -1)));
+    }
+
+    filtrados.forEach(p => {
+        // ... resto igual
     });
+}
+
+}
+filtrados.forEach(p => {
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<img src="${p.img}" alt="${p.nombre}"><h4>${p.nombre}</h4><p>${p.marca} | Tallas: ${p.tallas}</p><p>Categoria: ${p.categoria}</p><div class="price">${formatoPrecio(p.precio)}</div><button class="btn2" onclick="agregarCarrito(${p.id})">Agregar</button>`;
+    c.appendChild(d);
+});
 }
 
 // MOSTRAR PLANES
@@ -140,17 +153,17 @@ function enviarFormulario(e) {
 
 // CUANDO CARGA LA PAGINA
 document.addEventListener("DOMContentLoaded", () => {
-  // Leemos lo que viene en la URL: ?categoria=Camisetas
-  const params = new URLSearchParams(window.location.search);
-  const categoriaURL = params.get('categoria');
+    // Leemos lo que viene en la URL: ?categoria=Camisetas
+    const params = new URLSearchParams(window.location.search);
+    const categoriaURL = params.get('categoria');
 
-  if (categoriaURL) {
-    cargarProductos(categoriaURL); // Si viene de un botón, filtra por esa
-  } else {
-    cargarProductos('Todos'); // Si entras directo, muestra todo
-  }
+    if (categoriaURL) {
+        cargarProductos(categoriaURL); // Si viene de un botón, filtra por esa
+    } else {
+        cargarProductos('Todos'); // Si entras directo, muestra todo
+    }
 
-  cargarPlanes();
-  actualizarCarrito();
-  mostrarBienvenida();
+    cargarPlanes();
+    actualizarCarrito();
+    mostrarBienvenida();
 });
