@@ -140,8 +140,17 @@ function enviarFormulario(e) {
 
 // CUANDO CARGA LA PAGINA
 document.addEventListener("DOMContentLoaded", () => {
-    cargarProductos();
-    cargarPlanes();
-    actualizarCarrito();
-    mostrarBienvenida();
+  // Leemos lo que viene en la URL: ?categoria=Camisetas
+  const params = new URLSearchParams(window.location.search);
+  const categoriaURL = params.get('categoria');
+
+  if (categoriaURL) {
+    cargarProductos(categoriaURL); // Si viene de un botón, filtra por esa
+  } else {
+    cargarProductos('Todos'); // Si entras directo, muestra todo
+  }
+
+  cargarPlanes();
+  actualizarCarrito();
+  mostrarBienvenida();
 });
